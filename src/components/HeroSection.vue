@@ -1,23 +1,70 @@
 <template>
-  <section id="hero" class="hero">
-    <div class="container">
-      <div>
-        <h1>
-          <span class="ligne"><span>Turpal</span></span>
-          <span class="ligne"><span>Djabrailov</span></span>
-        </h1>
-        <p class="lede">Développeur web, en Mastère Big Data &amp; IA à Sup de Vinci Nantes. Je cherche une alternance, partout en France.</p>
-        <div class="actions">
-          <a href="#projects" class="btn">Voir les projets</a>
-          <a href="#contact">Me contacter</a>
-        </div>
-        <p class="cv">
-          CV en PDF :
-          <a href="/doc/Turpal-CV-Data-IA.pdf" download="Turpal-CV-Data-IA.pdf">Data &amp; IA</a>,
-          <a href="/doc/Turpal-CV-Fullstack.pdf" download="Turpal-CV-Fullstack.pdf">Fullstack</a>
+  <section id="top" class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          Disponible pour une alternance
         </p>
+
+        <h1 class="hero__title">
+          <span>Turpal</span>
+          <em>Djabrailov</em>
+        </h1>
+
+        <p class="hero__role">Développeur web full-stack — Data &amp; IA</p>
+
+        <p class="hero__pitch">
+          Je conçois des interfaces claires et des applications robustes, du front
+          Vue.js ou React jusqu’aux API Spring Boot et Python. Actuellement en
+          Mastère Big Data &amp; IA à Nantes, je cherche une entreprise pour une alternance.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projets">
+            Voir mes projets
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="btn btn--ghost" href="/doc/Turpal-CV-Data-IA.pdf" download="Turpal-CV-Data-IA.pdf">
+            CV Data &amp; IA
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="link-arrow link-arrow--muted" href="/doc/Turpal-CV-Fullstack.pdf" download="Turpal-CV-Fullstack.pdf">
+            Version fullstack
+          </a>
+        </div>
+
+        <ul class="hero__meta">
+          <li>Nantes, France</li>
+          <li>Mobilité France entière</li>
+          <li>Vue.js · React · Spring Boot</li>
+        </ul>
       </div>
-      <img src="/img/hero.jpg" alt="Portrait de Turpal Djabrailov" class="hero-photo">
+
+      <div class="hero__media">
+        <figure class="portrait">
+          <picture>
+            <source srcset="/img/hero.webp" type="image/webp">
+            <img
+              src="/img/hero.jpg"
+              alt="Portrait de Turpal Djabrailov"
+              width="900"
+              height="1125"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </picture>
+        </figure>
+        <div class="fact-card">
+          <span class="fact-card__label">Formation</span>
+          <strong>Mastère Big Data &amp; IA</strong>
+          <span>Sup de Vinci Nantes · 2026–2028</span>
+        </div>
+      </div>
     </div>
   </section>
 </template>

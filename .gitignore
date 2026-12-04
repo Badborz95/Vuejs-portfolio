@@ -1,0 +1,16 @@
+# Dépendances et artefacts de build
+node_modules/
+dist/
+
+# Netlify
+.netlify/
+
+# Divers
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+# Serveur de dev local
+*.pid

@@ -1,6 +1,7 @@
 <template>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
   <Header />
-  <main>
+  <main id="contenu">
     <HeroSection />
     <AboutSection />
     <ProjectsSection />
@@ -9,7 +10,6 @@
   </main>
   <Footer />
   <ScrollToTopButton />
-  <VisitorCounter />
 </template>
 
 <script>
@@ -21,10 +21,9 @@ import TimelineSection from './components/TimelineSection.vue';
 import ContactSection from './components/ContactSection.vue';
 import ScrollToTopButton from './components/ScrollToTopButton.vue';
 import Footer from './components/Footer.vue';
-import VisitorCounter from './components/VisitorCounter.vue';
 
 export default {
   name: 'PortfolioPage',
-  components: { Header, HeroSection, AboutSection, ProjectsSection, TimelineSection, ContactSection, ScrollToTopButton, Footer, VisitorCounter }
+  components: { Header, HeroSection, AboutSection, ProjectsSection, TimelineSection, ContactSection, ScrollToTopButton, Footer }
 };
 </script>

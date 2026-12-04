@@ -1,37 +1,36 @@
 <template>
-  <div class="visitor-counter">
-    <span>{{ displayCount }} visites</span>
-  </div>
+  <p v-if="count !== null" class="visitor-counter">
+    {{ count.toLocaleString('fr-FR') }} visite{{ count > 1 ? 's' : '' }}
+  </p>
 </template>
 
 <script>
 export default {
-  name: "VisitorCounter",
+  name: 'VisitorCounter',
   data() {
     return {
-      count: null,
+      count: null
     };
   },
-  computed: {
-    displayCount() {
-      return this.count === null ? "..." : this.count;
-    },
-  },
   async mounted() {
+    // Compteur décoratif : s'il n'est pas disponible (développement local,
+    // incident réseau), on n'affiche rien plutôt qu'un chiffre faux.
     try {
-      const res = await fetch("/.netlify/functions/visitors");
+      const res = await fetch('/api/visitors', { headers: { accept: 'application/json' } });
 
       if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
+        return;
       }
 
       const data = await res.json();
-      this.count = Number(data.count) || 0;
-    } catch (error) {
-      console.error("VisitorCounter error:", error);
-      this.count = 0;
+      const value = Number(data.count);
+
+      if (Number.isFinite(value) && value > 0) {
+        this.count = value;
+      }
+    } catch {
+      // silencieux : compteur masqué
     }
-  },
+  }
 };
 </script>
-
